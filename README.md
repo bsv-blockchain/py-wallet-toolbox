@@ -58,7 +58,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for detailed version history.
 
 ### Prerequisites
 
-- Python 3.11 or higher (3.11, 3.12, 3.13)
+- Python 3.11 or higher (3.11, 3.12, 3.13, 3.14)
 - pip package manager
 - SQLite (included with Python) or PostgreSQL/MySQL (optional)
 

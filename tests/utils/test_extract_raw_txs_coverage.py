@@ -129,7 +129,8 @@ class TestExtractRawTxs:
         """Test that odd-length hex string raises ValueError."""
         odd_hex = "abc"  # Odd number of characters
 
-        with pytest.raises(ValueError, match="non-hexadecimal"):
+        # Python 3.14 reworded the odd-length fromhex() error
+        with pytest.raises(ValueError, match="non-hexadecimal|even number of hexadecimal digits"):
             extract_raw_txs([odd_hex])
 
     def test_extract_dict_missing_raw_raises(self) -> None:

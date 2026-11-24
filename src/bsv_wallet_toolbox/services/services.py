@@ -1279,7 +1279,7 @@ class Services(WalletServices):
                 service_to_call = services.service_to_call
                 try:
                     # Call service (handle async if needed)
-                    if asyncio.iscoroutinefunction(service_to_call.service):
+                    if inspect.iscoroutinefunction(service_to_call.service):
                         r = self._run_async(service_to_call.service(output, output_format, outpoint))
                     else:
                         r = service_to_call.service(output, output_format, outpoint)
@@ -1368,7 +1368,7 @@ class Services(WalletServices):
             service_to_call = services.service_to_call
             try:
                 # Call service (handle async if needed)
-                if asyncio.iscoroutinefunction(service_to_call.service):
+                if inspect.iscoroutinefunction(service_to_call.service):
                     r = self._run_async(service_to_call.service(script_hash))
                 else:
                     r = service_to_call.service(script_hash)

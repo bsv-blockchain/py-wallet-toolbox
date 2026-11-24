@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Python 3.14 support (classifier and CI matrix)
 - Arcade broadcaster provider (opt-in via `arcadeUrl`): `Services.post_beef` tries Arcade first (EF submission) and falls through to ARC / Bitails on service errors; `get_merkle_path` verifies Arcade's BUMP against the block header
 - `TaskArcadeSSE` monitor task and `ArcadeSSEClient` for real-time transaction status updates via Arcade SSE (see `docs/ARCADE.md`)
 
