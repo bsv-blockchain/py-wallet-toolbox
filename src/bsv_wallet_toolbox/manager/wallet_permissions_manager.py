@@ -2054,11 +2054,11 @@ class WalletPermissionsManager:
             "reason": f"Requesting {len(permission_requests)} permissions",
         }
 
-        # Store as active grouped request
-        future = asyncio.Future()
+        # Store as active grouped request. This flow is synchronous and never awaits,
+        # so no future: asyncio.Future() raises without an event loop on Python 3.14.
         active_request = {
             "request": grouped_request,
-            "pending": [future],
+            "pending": [],
             "cacheKey": None,  # Grouped requests don't coalesce
         }
         self._active_requests[grouped_request["requestID"]] = active_request
