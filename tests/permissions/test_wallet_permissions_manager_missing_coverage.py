@@ -6,6 +6,7 @@ not covered by existing tests.
 """
 
 import time
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import Mock
 
 import pytest
@@ -78,6 +79,16 @@ class TestGroupedPermissions:
         result = permissions_manager.request_grouped_permissions(requests)
         # Should return empty list when disabled and no individual permissions
         assert isinstance(result, list)
+
+    def test_request_grouped_permissions_without_event_loop(self, permissions_manager):
+        """Grouped flow is synchronous and must not need an event loop (Python 3.14 raises without one)."""
+        permissions_manager._config["seekGroupedPermission"] = True
+        requests = [{"type": "basket", "originator": "app.example", "basket": "items"}]
+
+        # A fresh thread has no current event loop on any Python version
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            result = pool.submit(permissions_manager.request_grouped_permissions, requests).result()
+        assert result == []
 
 
 class TestNetSpentCalculations:

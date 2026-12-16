@@ -12,6 +12,7 @@ Reference: toolbox/ts-wallet-toolbox/src/WalletPermissionsManager.ts
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 import sqlite3
 import threading
@@ -1032,7 +1033,7 @@ class WalletPermissionsManager:
                     # even if it's an async function
                     import asyncio
 
-                    if asyncio.iscoroutinefunction(callback):
+                    if inspect.iscoroutinefunction(callback):
                         # Create a new event loop if needed for async callbacks
                         try:
                             asyncio.get_running_loop()
@@ -1341,7 +1342,7 @@ class WalletPermissionsManager:
             # Call the callback to notify about the permission request
             for callback in self._callbacks["onProtocolPermissionRequested"]:
                 # Execute callback - handle async callbacks
-                if asyncio.iscoroutinefunction(callback):
+                if inspect.iscoroutinefunction(callback):
                     # For test compatibility, run async callback synchronously
                     try:
                         # Try to get current loop
@@ -1452,7 +1453,7 @@ class WalletPermissionsManager:
             # Call the callback to notify about the permission request
             for callback in self._callbacks["onBasketAccessRequested"]:
                 # Execute callback - handle async callbacks
-                if asyncio.iscoroutinefunction(callback):
+                if inspect.iscoroutinefunction(callback):
                     # For test compatibility, run async callback synchronously
                     try:
                         # Try to get current loop
@@ -1785,7 +1786,7 @@ class WalletPermissionsManager:
                 # Call the first registered callback
                 callback = callbacks[0]
                 # Execute callback - handle async callbacks
-                if asyncio.iscoroutinefunction(callback):
+                if inspect.iscoroutinefunction(callback):
                     # For test compatibility, run async callback synchronously
                     try:
                         # Try to get current loop
@@ -2053,11 +2054,11 @@ class WalletPermissionsManager:
             "reason": f"Requesting {len(permission_requests)} permissions",
         }
 
-        # Store as active grouped request
-        future = asyncio.Future()
+        # Store as active grouped request. This flow is synchronous and never awaits,
+        # so no future: asyncio.Future() raises without an event loop on Python 3.14.
         active_request = {
             "request": grouped_request,
-            "pending": [future],
+            "pending": [],
             "cacheKey": None,  # Grouped requests don't coalesce
         }
         self._active_requests[grouped_request["requestID"]] = active_request

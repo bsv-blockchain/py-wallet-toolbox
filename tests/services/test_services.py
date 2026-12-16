@@ -6,6 +6,7 @@ Reference: wallet-toolbox/src/services/chaintracker/chaintracks/Ingest/__tests/W
 """
 
 import asyncio
+import inspect
 import json
 
 import pytest
@@ -391,7 +392,7 @@ class TestServicesErrorHandling:
                     for invalid_param in invalid_params:
                         try:
                             # Call method with invalid parameters
-                            if asyncio.iscoroutinefunction(method):
+                            if inspect.iscoroutinefunction(method):
                                 # Async method
                                 asyncio.run(method(*invalid_param))
                             else:
@@ -469,7 +470,7 @@ class TestServicesErrorHandling:
 
                     # Test with invalid parameters that should cause graceful failures
                     try:
-                        if asyncio.iscoroutinefunction(method):
+                        if inspect.iscoroutinefunction(method):
                             result = asyncio.run(method("invalid_param"))
                         else:
                             result = method("invalid_param")

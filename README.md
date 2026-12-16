@@ -4,7 +4,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/bsv-wallet-toolbox)](https://pypi.org/project/bsv-wallet-toolbox)
 [![Python versions](https://img.shields.io/pypi/pyversions/bsv-wallet-toolbox)](https://pypi.org/project/bsv-wallet-toolbox)
 
-[![Coverage](https://img.shields.io/badge/coverage-72.81587897862836%25-yellowgreen)](https://github.com/bsv-blockchain/py-wallet-toolbox/actions/workflows/build.yml)
+[![Coverage](https://img.shields.io/badge/coverage-72.8920249758871%25-yellowgreen)](https://github.com/bsv-blockchain/py-wallet-toolbox/actions/workflows/build.yml)
 
 > **🔗 Cross-SDK Interoperability (v2.0.0)**
 >
@@ -58,7 +58,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for detailed version history.
 
 ### Prerequisites
 
-- Python 3.11 or higher (3.11, 3.12, 3.13)
+- Python 3.11 or higher (3.11, 3.12, 3.13, 3.14)
 - pip package manager
 - SQLite (included with Python) or PostgreSQL/MySQL (optional)
 
