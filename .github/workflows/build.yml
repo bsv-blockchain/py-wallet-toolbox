@@ -49,7 +49,7 @@ jobs:
 
     - name: Run tests with coverage
       run: |
-        pytest tests/ -v --cov=src/bsv_wallet_toolbox --cov-report=term-missing --cov-report=html --cov-report=json
+        pytest tests/ -v -rs --cov=src/bsv_wallet_toolbox --cov-report=term-missing --cov-report=html --cov-report=json
 
     - name: Extract coverage percentage
       id: coverage
@@ -82,7 +82,7 @@ jobs:
 
     - name: Comment PR with coverage
       if: github.event_name == 'pull_request' && matrix.python-version == '3.11'
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: |
           const coverage = '${{ steps.coverage.outputs.coverage }}';
