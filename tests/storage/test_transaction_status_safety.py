@@ -337,8 +337,8 @@ def test_crud_reader_paging_reaches_storage(storage: StorageProvider) -> None:
     assert [t["transactionId"] for t in page] == ids[1:3]
 
 
-def test_arcade_sse_skips_rows_that_cannot_change(storage: StorageProvider) -> None:
-    from bsv_wallet_toolbox.monitor.tasks import TaskArcadeSSE
+def test_bsv_broadcaster_sse_skips_rows_that_cannot_change(storage: StorageProvider) -> None:
+    from bsv_wallet_toolbox.monitor.tasks import TaskBsvBroadcasterSSE
 
     sender = _user(storage)
     receiver = storage.get_or_create_user_id("03" + "d" * 62)
@@ -347,7 +347,7 @@ def test_arcade_sse_skips_rows_that_cannot_change(storage: StorageProvider) -> N
     monitor = MagicMock()
     monitor.storage = storage
 
-    TaskArcadeSSE(monitor)._update_transactions({"txid": "shared".ljust(64, "0")}, "unproven")
+    TaskBsvBroadcasterSSE(monitor)._update_transactions({"txid": "shared".ljust(64, "0")}, "unproven")
 
     assert _status(storage, sending) == "unproven"
     assert _status(storage, completed) == "completed"

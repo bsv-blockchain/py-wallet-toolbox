@@ -38,7 +38,7 @@ def _ok(tx_status: str = "SEEN_ON_NETWORK") -> MagicMock:
 @pytest.fixture
 def services() -> Services:
     s = Services(Services.create_default_options("main"))
-    s.arcade = None
+    s.bsv_broadcaster = None
     s.bitails = None
     s.arc_taal = ARC("https://taal.example", config=ArcConfig(), name="arcTaal")
     s.arc_gorillapool = ARC("https://gp.example", config=ArcConfig(), name="arcGorillaPool")

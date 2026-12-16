@@ -35,7 +35,7 @@ def _response(status: int, body: Any) -> MagicMock:
 @pytest.fixture
 def services() -> Services:
     s = Services(Services.create_default_options("main"))
-    s.arcade = s.arc_taal = s.arc_gorillapool = None
+    s.bsv_broadcaster = s.arc_taal = s.arc_gorillapool = None
     return s
 
 

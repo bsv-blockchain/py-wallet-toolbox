@@ -8,14 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Arcade broadcaster provider (opt-in via `arcadeUrl`): `Services.post_beef` tries Arcade first (EF submission) and falls through to ARC / Bitails on service errors; `get_merkle_path` verifies Arcade's BUMP against the block header
-- `TaskArcadeSSE` monitor task and `ArcadeSSEClient` for real-time transaction status updates via Arcade SSE (see `docs/ARCADE.md`)
+- BSV Broadcaster provider `BsvBroadcaster` (formerly Arcade; opt-in via `arcadeUrl`): `Services.post_beef` tries BSV Broadcaster first (EF submission) and falls through to ARC / Bitails on service errors; `get_merkle_path` verifies BSV Broadcaster's BUMP against the block header
+- `TaskBsvBroadcasterSSE` monitor task and `BsvBroadcasterSSEClient` for real-time transaction status updates via BSV Broadcaster SSE (see `docs/BSV_BROADCASTER.md`)
 
 ### Changed
+- Arcade provider renamed to `BsvBroadcaster` after the service's rename to BSV Broadcaster ([bsv-blockchain/broadcaster](https://github.com/bsv-blockchain/broadcaster)): new modules `services/providers/bsv_broadcaster.py`, `services/providers/bsv_broadcaster_sse.py` and `monitor/tasks/task_bsv_broadcaster_sse.py`, `Services.bsv_broadcaster`, and `BSV_BROADCASTER_*` constants. Behaviour is unchanged, as are the `arcade*` option keys, the `arcade` provider name, the `ArcadeSSE` monitor task name and the public hostnames. The guide moved to `docs/BSV_BROADCASTER.md`
 - `find_*` / `count_*` take the TS `Find*Args` shape (`partial` plus `since`, `paged`, `orderDescending` and the per-table extras such as `status`, `txids`, `txStatus`, `noRawTx`) and raise `InvalidParameterError` for unknown keys or columns instead of silently dropping them
 - `update_transaction_status` / `update_transactions_status` follow TS: a completed (or proven) transaction can't change status, a failed one can't be un-failed, statuses TS doesn't define are rejected, and 'failed' also makes the transaction's own outputs unspendable; a transaction can also be addressed by `user_id` and `reference`
 - Bumped minimum bsv-sdk dependency from 2.1.3 to 2.5.0 (2.5.0 fixes the native transaction parser crash in GHSA-49jm-v8w3-4j8c, which affects 2.3.2 through 2.4.0)
 - `update_transactions_status(ids, "failed")` releases the outputs the failed transactions had allocated (TS parity)
+
+### Deprecated
+- `Arcade`, `ArcadeSSEClient`, `TaskArcadeSSE`, `Services.arcade` and the `services.providers.arcade` / `arcade_sse` and `monitor.tasks.task_arcade_sse` modules: still work as aliases of the new names, and emit `DeprecationWarning` when used. Use `BsvBroadcaster`, `BsvBroadcasterSSEClient`, `TaskBsvBroadcasterSSE` and `Services.bsv_broadcaster`
 
 ### Fixed
 - Bitails never broadcast or returned a proof: `post_raws` put the Beef object in the JSON body (`TypeError`), entries without an error were counted as failures, `Services` read its `PostBeefResult` as a dict, and `get_merkle_path` looked for a `merklePath` key in the TSC proof and returned an object `Services.get_merkle_path` could not read. Bitails now gets the BEEF's raw transactions (parents first), results follow TS (`-27` already known is a success, other codes refuse the tx, HTTP errors are service errors, and rows are checked against the posted raws by count and position) except that `-25` missing inputs is retried as a service error: TS confirms such a double spend before failing the tx, and Python has no such check, and `get_merkle_path` converts the TSC proof with the block header and returns the WhatsOnChain / TS result shape
